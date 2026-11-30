@@ -6,8 +6,8 @@
     {{ $prints = $prints | append (dict "file" .Name "title" (replaceRE `\.[^.]+$` "" .Name | humanize)) }}
   {{ end }}
 {{ end }}
-{{ if or (lt (len $prints) 1) (gt (len $prints) 10) }}
-  {{ errorf "Series %s needs 1–10 works (images or text)" .File.Path }}
+{{ if or (lt (len $prints) 1) (gt (len $prints) 12) }}
+  {{ errorf "Series %s needs 1–12 works (images or text)" .File.Path }}
 {{ end }}
 <section class="print-series" aria-labelledby="series-{{ .File.UniqueID }}">
   <div class="series-heading">
@@ -28,7 +28,7 @@
       {{ $id := printf "work-%s-%d" $page.File.UniqueID $index }}
       {{ $full := "" }}
       {{ if $image }}{{ $full = ($image.Fit "2400x2400 webp q90").RelPermalink }}{{ end }}
-      <figure id="{{ $id }}" class="print frame-{{ .frame | default "standard" }}{{ if not $image }} text-only{{ end }}{{ if .artist }} has-artist{{ end }}{{ if or $text $poem }} has-writing{{ end }}" data-view-url="{{ "/irreality/view/" | relURL }}?work={{ $id }}" data-wall="{{ .wall | default "auto" }}" data-title="{{ .title }}" data-image="{{ $full }}">
+      <figure id="{{ $id }}" class="print frame-{{ .frame | default "standard" }}{{ if not $image }} text-only{{ end }}{{ if .artist }} has-artist{{ end }}{{ if or $text $poem }} has-writing{{ end }}" data-view-url="{{ "/irreality/view/" | relURL }}?work={{ $id }}" data-wall="{{ .wall | default "auto" }}" data-title="{{ .title }}" data-creator="{{ .creator }}" data-medium="{{ .medium }}" data-image="{{ $full }}">
         {{ if $image }}
           {{ $thumb := $image.Fit "1000x1000 webp q85" }}
           <a class="print-open" href="{{ $full }}" aria-label="View {{ .title }}">
@@ -36,7 +36,9 @@
           </a>
         {{ end }}
         <figcaption class="print-caption">
+          {{ with .creator }}<span class="print-credit">{{ . }}</span>{{ end }}
           <span class="print-title">{{ .title }}</span>
+          {{ with .medium }}<span class="print-medium">{{ . }}</span>{{ end }}
           {{ if not $image }}<button class="work-read" type="button" aria-label="Read {{ .title }}">[ read ]</button>{{ end }}
         </figcaption>
         {{ with .artist }}

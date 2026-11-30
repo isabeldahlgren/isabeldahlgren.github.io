@@ -4,7 +4,7 @@
     <img class="viewer-image" alt="">
     <div class="viewer-reading" tabindex="0" aria-label="Work text"></div>
   </div>
-  <div class="viewer-caption" aria-live="polite"><p class="viewer-title"></p><p class="viewer-position"></p></div>
+  <div class="viewer-caption" aria-live="polite"><p class="viewer-credit" hidden></p><p class="viewer-title"></p><p class="viewer-medium" hidden></p><p class="viewer-position"></p></div>
   <nav class="viewer-controls" aria-label="Browse works"><button type="button" class="viewer-prev">[ <span>previous</span> ]</button><button type="button" class="viewer-next">[ <span>next</span> ]</button></nav>
 </dialog>
 <script>
@@ -28,6 +28,12 @@
     reading.scrollTop = 0;
     dialog.classList.toggle('viewer-text-only', !print.dataset.image);
     dialog.querySelector('.viewer-title').textContent = print.dataset.title;
+    const credit = dialog.querySelector('.viewer-credit');
+    credit.textContent = print.dataset.creator || '';
+    credit.hidden = !print.dataset.creator;
+    const medium = dialog.querySelector('.viewer-medium');
+    medium.textContent = print.dataset.medium || '';
+    medium.hidden = !print.dataset.medium;
     dialog.querySelector('.viewer-position').textContent = `${index + 1} / ${prints.length}`;
     previous.disabled = index === 0;
     next.disabled = index === prints.length - 1;

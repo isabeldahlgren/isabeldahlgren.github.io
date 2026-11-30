@@ -4,8 +4,6 @@
   const viewport = document.querySelector('.gallery-room');
   const world = document.querySelector('.room-world');
   const architecture = document.querySelector('.room-architecture');
-  const nav = document.querySelector('.room-series');
-  nav.hidden = sections.length < 2;
   const keys = new Set();
   const touchQuery = matchMedia('(pointer: coarse)');
   let touchMode = touchQuery.matches;
@@ -20,32 +18,37 @@
     architecture.append(el);
     return el;
   }
-  let halfWidth = 1100, backZ = -2200;
-  const buttons = sections.map((section, i) => {
-    const button = document.createElement('button');
-    button.type = 'button'; button.textContent = section.querySelector('h2').textContent;
-    button.addEventListener('click', () => select(i)); nav.append(button);
+  let halfWidth = 1680, backZ = -1300;
+  const rooms = [];
+  function roomName(number) {
+    const small = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    if (number < 20) return small[number];
+    if (number < 100) return ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'][Math.floor(number / 10)] + (number % 10 ? '-' + small[number % 10] : '');
+    return roomName(Math.floor(number / 100)) + ' hundred' + (number % 100 ? ' ' + roomName(number % 100) : '');
+  }
+  const doorX = 0, doorHalfWidth = 300;
+  const gap = 80, doorMargin = 60, printScale = .85;
+  const scaleFor = print => Number(print.dataset.hangScale) || printScale;
+  const printWidth = print => print.offsetWidth * scaleFor(print);
+  let roomDepth = 2500;
+  sections.forEach((section, i) => {
     world.append(section);
     section.querySelectorAll('.print-open, .work-read').forEach(link => {
       link.addEventListener('focus', () => {
         if (!link.matches(':focus-visible')) return;
+        setActiveRoom(i);
+        const room = rooms[i];
         const print = link.closest('.print');
         const x = +print.dataset.x, z = +print.dataset.z, angle = +print.dataset.angle;
-        if (touchMode) {
-          camera.yaw = Math.atan2(x - camera.x, camera.z - z);
-          camera.pitch = 0; render(); return;
-        }
         if (angle === 0) { camera.x = x; camera.z = backZ + 1250; camera.yaw = 0; }
-        else if (angle === 180) { camera.x = x; camera.z = -50; camera.yaw = Math.PI; }
-        else { camera.x = angle === 90 ? -halfWidth + 1250 : halfWidth - 1250; camera.z = z; camera.yaw = angle === 90 ? -Math.PI / 2 : Math.PI / 2; }
+        else if (angle === 180) { camera.x = x; camera.z = room.rearZ - 1250; camera.yaw = Math.PI; }
+        else { camera.x = room.x + (angle === 90 ? -halfWidth + 1250 : halfWidth - 1250); camera.z = z; camera.yaw = angle === 90 ? -Math.PI / 2 : Math.PI / 2; }
         camera.pitch = 0; render();
       });
     });
-    return button;
   });
-  function arrange(section) {
+  function measure(section) {
     const prints = [...section.querySelectorAll('.print')];
-    const gap = 160;
     const walls = ['front', 'left', 'right', 'rear'];
     const automatic = prints.filter(print => !walls.includes(print.dataset.wall));
     const onWall = wall => prints.filter(print => print.dataset.wall === wall);
@@ -57,43 +60,85 @@
       [[...onWall('right'), ...automatic.slice(back + left)], -90],
       [onWall('rear'), 180]
     ];
-    const totals = groups.map(([works]) => works.reduce((sum, print) => sum + print.offsetWidth, 0) + Math.max(0, works.length - 1) * gap);
-    halfWidth = Math.max(1100, totals[0] / 2 + 250, totals[3] / 2 + 250);
-    const depth = Math.max(3400, totals[1] + 700, totals[2] + 700);
-    backZ = 1200 - depth;
-    const centerZ = (backZ + 1200) / 2;
+
+    // Reserve the same central doorway bay on both end walls in every room.
+    const banks = groups.map(([works], group) => {
+      if (group !== 0 && group !== 3) return [];
+      const split = Math.ceil(works.length / 2);
+      return [works.slice(0, split), works.slice(split)];
+    });
+    // Fit the hanging to fixed walls instead of enlarging the architecture.
+    const fit = (works, available) => {
+      const total = works.reduce((sum, print) => sum + printWidth(print), 0);
+      const factor = Math.min(1, (available - Math.max(0, works.length - 1) * gap) / (total || 1));
+      works.forEach(print => { print.dataset.hangScale = scaleFor(print) * factor; });
+    };
+    groups.forEach(([works], group) => {
+      if (group === 0 || group === 3) banks[group].forEach(bank => fit(bank, halfWidth - doorHalfWidth - doorMargin - 80));
+      else fit(works, roomDepth - 360);
+    });
+    const totals = groups.map(([works]) => works.reduce((sum, print) => sum + printWidth(print), 0) + Math.max(0, works.length - 1) * gap);
+    return { prints, groups, totals, banks };
+  }
+  function arrange(layout, index) {
+    const { prints, groups, totals, banks } = layout;
+    const depth = roomDepth;
+    const rearZ = 1200 - index * depth;
+    const frontZ = rearZ - depth;
+    const centerZ = (frontZ + rearZ) / 2;
+    rooms.push({ x: 0, halfWidth, backZ: frontZ, rearZ });
     // Hang frame centres at eye level, independently of captions and wall text.
     const centreHeight = print => (print.querySelector('.print-open')?.offsetHeight || print.offsetHeight) / 2;
-    const extent = Math.max(550, ...prints.map(print => Math.max(centreHeight(print), print.offsetHeight - centreHeight(print)) + 150));
-    const floorY = Math.max(420, extent - 130);
-    const topY = -extent - 130;
-    architecture.replaceChildren();
-    surface('wall', halfWidth * 2, floorY - topY, 0, (floorY + topY) / 2, backZ, '');
+    const floorY = 720;
+    const topY = -650;
+    // Rooms repeat along the viewing direction; shared walls have aligned openings.
+    function endWall(z, rear, doorway) {
+      const rotation = rear ? 'rotateY(180deg)' : '';
+      if (!doorway) {
+        surface('wall', halfWidth * 2, floorY - topY, 0, (floorY + topY) / 2, z, rotation);
+        return;
+      }
+      const wingWidth = halfWidth - doorHalfWidth;
+      [-1, 1].forEach(side => surface('wall', wingWidth, floorY - topY,
+        side * (doorHalfWidth + wingWidth / 2), (floorY + topY) / 2, z, rotation).classList.add('room-door-wing'));
+      [-1, 1].forEach(side => surface('door-jamb', 1, floorY + 300,
+        side * doorHalfWidth, (floorY - 300) / 2, z, rotation));
+      surface('lintel', doorHalfWidth * 2, -300 - topY, doorX, (topY - 300) / 2, z, rotation);
+      const label = surface('door-label', 560, 88, doorX, -370, z + (rear ? -5 : 5), rotation);
+      label.textContent = roomName(index + (rear ? 0 : 2));
+    }
+    endWall(frontZ, false, index < sections.length - 1);
+    endWall(rearZ, true, index > 0);
     surface('wall', depth, floorY - topY, -halfWidth, (floorY + topY) / 2, centerZ, 'rotateY(90deg)');
     surface('wall', depth, floorY - topY, halfWidth, (floorY + topY) / 2, centerZ, 'rotateY(-90deg)');
-    surface('wall', halfWidth * 2, floorY - topY, 0, (floorY + topY) / 2, 1200, 'rotateY(180deg)');
     surface('floor', halfWidth * 2, depth, 0, floorY, centerZ, 'rotateX(90deg)');
     groups.forEach(([works, angle], group) => {
       let offset = -totals[group] / 2;
       works.forEach(print => {
-        const center = offset + print.offsetWidth / 2;
+        let center = offset + printWidth(print) / 2;
+        if (angle === 0 || angle === 180) {
+          const bankIndex = banks[group][0].includes(print) ? 0 : 1;
+          const bank = banks[group][bankIndex];
+          const before = bank.slice(0, bank.indexOf(print)).reduce((sum, work) => sum + printWidth(work) + gap, 0);
+          center = (bankIndex === 0 ? -1 : 1) * (doorHalfWidth + doorMargin + before + printWidth(print) / 2);
+        }
         const x = angle === 0 ? center : angle === 180 ? -center : angle === 90 ? -halfWidth + 4 : halfWidth - 4;
-        const z = angle === 0 ? backZ + 4 : angle === 180 ? 1196 : centerZ + (angle === 90 ? -center : center);
+        const z = angle === 0 ? frontZ + 4 : angle === 180 ? rearZ - 4 : centerZ + (angle === 90 ? -center : center);
         Object.assign(print.dataset, { x, z, angle });
-        const y = -45 + print.offsetHeight / 2 - centreHeight(print);
-        print.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${angle}deg) translate(-50%,-50%)`;
-        offset += print.offsetWidth + gap;
+        const hangingScale = scaleFor(print);
+        const y = -45 + hangingScale * (print.offsetHeight / 2 - centreHeight(print));
+        print.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${angle}deg) scale(${hangingScale}) translate(-50%,-50%)`;
+        offset += printWidth(print) + gap;
       });
     });
   }
 
-  function reset() { Object.assign(camera, { x: 0, z: touchMode ? (backZ + 1200) / 2 : 200, yaw: 0, pitch: 0 }); keys.clear(); render(); }
-  function select(i) {
+  function reset() { Object.assign(camera, { x: rooms[selectedSeries].x, z: touchMode ? (backZ + rooms[selectedSeries].rearZ) / 2 : rooms[selectedSeries].rearZ - 1000, yaw: 0, pitch: 0 }); keys.clear(); render(); }
+  function setActiveRoom(i) {
     selectedSeries = i;
-    sections.forEach((section, j) => { section.hidden = j !== i; });
-    buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(i === j)));
-    arrange(sections[i]); reset();
+    ({ halfWidth, backZ } = rooms[i]);
   }
+  function select(i) { setActiveRoom(i); reset(); }
   function render() {
     world.style.transform = `translateZ(${perspective}px) rotateX(${camera.pitch}rad) rotateY(${camera.yaw}rad) translate3d(${-camera.x}px,0px,${-camera.z}px)`;
   }
@@ -118,8 +163,8 @@
   document.addEventListener('visibilitychange', () => keys.clear());
   function updateTouchMode() {
     document.body.classList.toggle('room-touch', touchMode);
-    controls.hidden = touchMode;
-    hint.textContent = 'click a work to view';
+    controls.hidden = false;
+    hint.textContent = touchMode ? 'swipe to look · hold W to walk through doorways' : 'click a work to view';
   }
   touchQuery.addEventListener('change', event => {
     touchMode = event.matches; gesture = null; keys.clear();
@@ -170,7 +215,7 @@
     button.addEventListener('click', event => { if (event.detail === 0) { keys.add(button.dataset.move); step(.12); keys.delete(button.dataset.move); render(); } });
   });
   function step(dt) {
-    if (touchMode || inViewer()) { keys.clear(); return; }
+    if (inViewer()) { keys.clear(); return; }
     const has = (...values) => values.some(value => keys.has(value)) ? 1 : 0;
     camera.yaw += (has('arrowright') - has('arrowleft')) * dt * 1.2;
     camera.pitch = Math.max(-1.15, Math.min(1.15, camera.pitch + (has('arrowup') - has('arrowdown')) * dt * 1.2));
@@ -181,19 +226,39 @@
     const speed = 1120;
     camera.x += (Math.sin(camera.yaw) * forward + Math.cos(camera.yaw) * side) * dt * speed;
     camera.z += (-Math.cos(camera.yaw) * forward + Math.sin(camera.yaw) * side) * dt * speed;
+    const room = rooms[selectedSeries];
     camera.x = Math.max(-halfWidth + 240, Math.min(halfWidth - 240, camera.x));
-    camera.z = Math.max(backZ + 260, Math.min(960, camera.z));
+    const inDoor = Math.abs(camera.x - doorX) < doorHalfWidth - 80;
+    const canForward = inDoor && selectedSeries < rooms.length - 1;
+    const canBack = inDoor && selectedSeries > 0;
+    camera.z = Math.max(room.backZ + (canForward ? -80 : 260), Math.min(room.rearZ - (canBack ? -80 : 240), camera.z));
+    if (camera.z < room.backZ && canForward) setActiveRoom(selectedSeries + 1);
+    else if (camera.z > room.rearZ && canBack) setActiveRoom(selectedSeries - 1);
   }
-  const stateKey = 'irreality-view:' + location.pathname;
+  const stateKey = 'irreality-view:front-doors:' + location.pathname;
   window.addEventListener('gallery:save-view', () => {
     try { sessionStorage.setItem(stateKey, JSON.stringify({ series: selectedSeries, camera })); } catch (_) {}
   });
-  document.body.classList.add('room-ready'); updateTouchMode(); resize(); select(0);
+  document.body.classList.add('room-ready');
+  architecture.replaceChildren();
+  sections.forEach(section => { section.hidden = false; });
+  document.querySelectorAll('.print').forEach(print => {
+    const centre = (print.querySelector('.print-open')?.offsetHeight || print.offsetHeight) / 2;
+    print.dataset.hangScale = Math.min(printScale, 525 / centre, 685 / Math.max(1, print.offsetHeight - centre));
+  });
+  const layouts = sections.map(measure);
+  layouts.forEach(arrange);
+  updateTouchMode(); resize(); select(0);
   try {
     const saved = JSON.parse(sessionStorage.getItem(stateKey));
     if (saved && Number.isInteger(saved.series) && sections[saved.series]) {
       select(saved.series);
       if (Number.isFinite(saved.camera.yaw) && Number.isFinite(saved.camera.pitch)) {
+        const room = rooms[selectedSeries];
+        if (!touchMode && Number.isFinite(saved.camera.x) && Number.isFinite(saved.camera.z)) {
+          camera.x = Math.max(room.x - halfWidth + 80, Math.min(room.x + halfWidth - 80, saved.camera.x));
+          camera.z = Math.max(backZ + 260, Math.min(room.rearZ - 240, saved.camera.z));
+        }
         camera.yaw = saved.camera.yaw;
         camera.pitch = Math.max(-.7, Math.min(.7, saved.camera.pitch));
         render();

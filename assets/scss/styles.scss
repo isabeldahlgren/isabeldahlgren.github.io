@@ -498,3 +498,38 @@ a.footnote-ref {
 .room-ready .frame-wide { --frame-width: 600px; --frame-height: 370px; }
 .room-ready .frame-portrait { --frame-width: 390px; --frame-height: 560px; }
 .room-ready .frame-small { --frame-width: 320px; --frame-height: 340px; }
+
+.room-lintel { background: #fff; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+.room-door-wing { border-left: 0; border-right: 0; }
+.room-door-jamb { background: #000; }
+.room-door-label { color: #222; font: 64px/88px "Times New Roman", Times, serif; text-align: center; }
+
+.room-ready .frame-square { --frame-width: 500px; --frame-height: 500px; }
+.room-ready .frame-panorama { --frame-width: 820px; --frame-height: 310px; }
+
+// Gallery labels: artist first, followed by the work's title.
+.print-credit { display: block; font-weight: 600; color: #222; margin-bottom: .3rem; }
+.print-title { display: block; font-style: italic; }
+.room-ready .print figcaption { width: auto; max-width: 100%; line-height: 1.4; }
+.viewer-credit, #artwork-credit { font-size: 1rem; font-weight: 600; margin: 0 0 .35rem; }
+.viewer-title { font-style: italic; }
+#artwork-credit { margin-top: 1.5rem; }
+.artwork-page #artwork-title { margin-top: 0; font-style: italic; font-weight: 400; }
+
+.room-ready .frame-intimate { --frame-width: 440px; --frame-height: 330px; }
+.room-ready .frame-small-square { --frame-width: 360px; --frame-height: 360px; }
+.room-ready .frame-large-square { --frame-width: 650px; --frame-height: 650px; }
+.room-ready .print.text-only.frame-walltext { width: 540px; grid-template-columns: 540px; }
+.room-ready .frame-walltext .print-caption { grid-row: 1; margin: 0 0 24px; }
+.frame-walltext .print-title { font-style: normal; font-size: 24px; line-height: 1.2; }
+.room-ready .frame-walltext .print-writing { grid-row: 2; }
+.frame-walltext .print-note { font-size: 17px; line-height: 1.55; }
+.frame-walltext .work-read { margin-top: 12px; font-size: 14px; }
+
+// Keep object labels below the frame, with biographies in the adjoining column.
+.room-ready .print.has-writing { width: var(--frame-width, 420px); grid-template-columns: var(--frame-width, 420px); }
+.room-ready .print.has-artist.has-writing { width: calc(var(--frame-width, 420px) + 300px); grid-template-columns: var(--frame-width, 420px) 260px; }
+.room-ready .print:not(.text-only) .print-writing { grid-column: 1; grid-row: 3; margin-top: 16px; max-width: 440px; font-size: 16px; }
+.room-ready .print:not(.text-only) .print-artist { grid-column: 2; grid-row: 1 / span 3; }
+.print-medium { display: block; margin-top: .35rem; font-size: 14px; color: #555; font-style: normal; }
+.viewer-medium, #artwork-medium { font-size: .875rem; color: #666; margin: .4rem 0 0; }
