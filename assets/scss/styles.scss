@@ -534,3 +534,9 @@ a.footnote-ref {
 .room-ready .print:not(.text-only) .print-artist { grid-column: 2; grid-row: 1 / span 3; }
 .print-medium { display: block; margin-top: .35rem; font-size: 14px; color: #555; font-style: normal; }
 .viewer-medium, #artwork-medium { font-size: .875rem; color: #666; margin: .4rem 0 0; }
+
+// A single sentence centred on the final room's far wall.
+.frame-statement .print-caption { display: none; }
+.room-ready .print.text-only.frame-statement { width: 3000px; grid-template-columns: 3000px; }
+.frame-statement .print-writing { text-align: center; }
+.frame-statement .print-note { font: 50px/1.05 "Times New Roman", Times, serif; color: #111; }

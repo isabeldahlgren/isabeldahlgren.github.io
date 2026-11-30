@@ -47,7 +47,7 @@
       });
     });
   });
-  function measure(section) {
+  function measure(section, index) {
     const prints = [...section.querySelectorAll('.print')];
     const walls = ['front', 'left', 'right', 'rear'];
     const automatic = prints.filter(print => !walls.includes(print.dataset.wall));
@@ -74,7 +74,8 @@
       works.forEach(print => { print.dataset.hangScale = scaleFor(print) * factor; });
     };
     groups.forEach(([works], group) => {
-      if (group === 0 || group === 3) banks[group].forEach(bank => fit(bank, halfWidth - doorHalfWidth - doorMargin - 80));
+      if (group === 0 && index === sections.length - 1) fit(works, halfWidth * 2 - 360);
+      else if (group === 0 || group === 3) banks[group].forEach(bank => fit(bank, halfWidth - doorHalfWidth - doorMargin - 80));
       else fit(works, roomDepth - 360);
     });
     const totals = groups.map(([works]) => works.reduce((sum, print) => sum + printWidth(print), 0) + Math.max(0, works.length - 1) * gap);
@@ -116,17 +117,18 @@
       let offset = -totals[group] / 2;
       works.forEach(print => {
         let center = offset + printWidth(print) / 2;
-        if (angle === 0 || angle === 180) {
+        if ((angle === 0 && index < sections.length - 1) || angle === 180) {
           const bankIndex = banks[group][0].includes(print) ? 0 : 1;
           const bank = banks[group][bankIndex];
           const before = bank.slice(0, bank.indexOf(print)).reduce((sum, work) => sum + printWidth(work) + gap, 0);
           center = (bankIndex === 0 ? -1 : 1) * (doorHalfWidth + doorMargin + before + printWidth(print) / 2);
         }
-        const x = angle === 0 ? center : angle === 180 ? -center : angle === 90 ? -halfWidth + 4 : halfWidth - 4;
+        const isStatement = print.classList.contains('frame-statement');
+        const x = isStatement ? 0 : angle === 0 ? center : angle === 180 ? -center : angle === 90 ? -halfWidth + 4 : halfWidth - 4;
         const z = angle === 0 ? frontZ + 4 : angle === 180 ? rearZ - 4 : centerZ + (angle === 90 ? -center : center);
         Object.assign(print.dataset, { x, z, angle });
         const hangingScale = scaleFor(print);
-        const y = -45 + hangingScale * (print.offsetHeight / 2 - centreHeight(print));
+        const y = isStatement ? (topY + floorY) / 2 : -45 + hangingScale * (print.offsetHeight / 2 - centreHeight(print));
         print.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${angle}deg) scale(${hangingScale}) translate(-50%,-50%)`;
         offset += printWidth(print) + gap;
       });
