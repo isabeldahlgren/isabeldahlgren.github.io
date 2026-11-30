@@ -14,6 +14,8 @@
     <span><button type="button" data-move="arrowleft" aria-label="Look left">←</button><button type="button" data-move="arrowdown" aria-label="Look down">↓</button><button type="button" data-move="arrowright" aria-label="Look right">→</button></span>
   </div>
 </div>
-<script defer src="{{ "js/irreality.js" | relURL }}"></script>
+{{ $roomScript := resources.FromString "js/irreality.js" (readFile "static/js/irreality.js") | fingerprint }}
+<script defer src="{{ $roomScript.RelPermalink }}"></script>
 
-<script defer src="{{ "js/irreality-sound.js" | relURL }}"></script>
+{{ $soundScript := resources.FromString "js/irreality-sound.js" (readFile "static/js/irreality-sound.js") | fingerprint }}
+<script defer src="{{ $soundScript.RelPermalink }}"></script>
