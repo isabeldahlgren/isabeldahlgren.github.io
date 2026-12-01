@@ -152,15 +152,24 @@
     updateVisibleRooms();
   }
   function updateVisibleRooms() {
+    // Release the outgoing room before mounting the destination, in either direction.
     sections.forEach((section, index) => {
-      const visible = !touchMode || index === selectedSeries || index === journey?.target;
-      section.hidden = !visible;
-      roomSurfaces[index].forEach(surface => { surface.hidden = !visible; });
+      if (!touchMode || index === selectedSeries) return;
+      section.hidden = true;
+      roomSurfaces[index].forEach(surface => { surface.hidden = true; });
+      section.querySelectorAll('img').forEach(image => {
+        image.dataset.desktopSrc ||= image.getAttribute('src');
+        image.removeAttribute('src');
+      });
+    });
+    sections.forEach((section, index) => {
+      if (touchMode && index !== selectedSeries) return;
+      section.hidden = false;
+      roomSurfaces[index].forEach(surface => { surface.hidden = false; });
       section.querySelectorAll('img').forEach(image => {
         image.dataset.desktopSrc ||= image.getAttribute('src');
         const source = touchMode ? image.dataset.mobileSrc : image.dataset.desktopSrc;
-        if (visible && source && image.getAttribute('src') !== source) image.setAttribute('src', source);
-        else if (!visible) image.removeAttribute('src');
+        if (source && image.getAttribute('src') !== source) image.setAttribute('src', source);
       });
     });
   }
@@ -196,6 +205,9 @@
     const easedWalk = walk * walk * (3 - 2 * walk);
     camera.x = 0;
     camera.z = journey.fromZ + (journey.toZ - journey.fromZ) * easedWalk;
+    // Both room centres are equally far from the shared doorway.
+    // Never render both rooms together: that can exhaust iPhone graphics memory.
+    if (walk >= .5 && selectedSeries !== journey.target) setActiveRoom(journey.target);
     if (walk === 1) {
       const target = journey.target;
       journey = null;
