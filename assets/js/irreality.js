@@ -16,11 +16,14 @@
   const hint = document.querySelector('.room-view-hint');
   const camera = { x: 0, z: 200, yaw: 0, pitch: 0 };
   let perspective = 900, previous = 0, selectedSeries = 0;
+  let buildingRoom = 0;
+  const roomSurfaces = sections.map(() => []);
   function surface(kind, width, height, x, y, z, rotation) {
     const el = document.createElement('div');
     el.className = `room-surface room-${kind}`;
     Object.assign(el.style, { width: `${width}px`, height: `${height}px`, transform: `translate3d(${x}px,${y}px,${z}px) ${rotation} translate(-50%,-50%)` });
     architecture.append(el);
+    roomSurfaces[buildingRoom].push(el);
     return el;
   }
   let halfWidth = 1680, backZ = -1300;
@@ -87,6 +90,7 @@
     return { prints, groups, totals, banks };
   }
   function arrange(layout, index) {
+    buildingRoom = index;
     const { prints, groups, totals, banks } = layout;
     const depth = roomDepth;
     const rearZ = 1200 - index * depth;
@@ -145,6 +149,20 @@
     selectedSeries = i;
     ({ halfWidth, backZ } = rooms[i]);
     updateRoomNavigation();
+    updateVisibleRooms();
+  }
+  function updateVisibleRooms() {
+    sections.forEach((section, index) => {
+      const visible = !touchMode || index === selectedSeries || index === journey?.target;
+      section.hidden = !visible;
+      roomSurfaces[index].forEach(surface => { surface.hidden = !visible; });
+      section.querySelectorAll('img').forEach(image => {
+        image.dataset.desktopSrc ||= image.getAttribute('src');
+        const source = touchMode ? image.dataset.mobileSrc : image.dataset.desktopSrc;
+        if (visible && source && image.getAttribute('src') !== source) image.setAttribute('src', source);
+        else if (!visible) image.removeAttribute('src');
+      });
+    });
   }
   function updateRoomNavigation() {
     roomButtons.forEach(button => {
@@ -165,6 +183,7 @@
     journey = { target, elapsed: 0, fromZ: camera.z, toZ: (rooms[target].backZ + rooms[target].rearZ) / 2,
       fromYaw: camera.yaw, toYaw: camera.yaw + turn, fromPitch: camera.pitch };
     updateRoomNavigation();
+    updateVisibleRooms();
   }
   roomButtons.forEach(button => button.addEventListener('click', () => goToRoom(Number(button.dataset.roomStep))));
   function advanceJourney(dt) {
@@ -212,6 +231,7 @@
     controls.hidden = touchMode;
     roomNavigation.hidden = !touchMode;
     updateRoomNavigation();
+    updateVisibleRooms();
     hint.textContent = touchMode ? 'swipe to look' : 'click a work to view';
   }
   touchQuery.addEventListener('change', event => {

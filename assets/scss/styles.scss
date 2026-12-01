@@ -555,3 +555,6 @@ a.footnote-ref {
 }
 .room-navigation button:disabled { color: #888; }
 .room-touch .room-view-hint { max-width: 45%; }
+
+// Hidden room surfaces must not retain composited layers on mobile.
+.room-surface[hidden] { display: none; }

@@ -31,8 +31,9 @@
       <figure id="{{ $id }}" class="print frame-{{ .frame | default "standard" }}{{ if not $image }} text-only{{ end }}{{ if .artist }} has-artist{{ end }}{{ if or $text $poem }} has-writing{{ end }}" data-view-url="{{ "/irreality/view/" | relURL }}?work={{ $id }}" data-wall="{{ .wall | default "auto" }}" data-title="{{ .title }}" data-creator="{{ .creator }}" data-medium="{{ .medium }}" data-image="{{ $full }}">
         {{ if $image }}
           {{ $thumb := $image.Fit "1000x1000 webp q85" }}
+          {{ $mobileThumb := $image.Fit "640x640 webp q80" }}
           <a class="print-open" href="{{ $full }}" aria-label="View {{ .title }}">
-            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .title }}" loading="lazy" decoding="async">
+            <img data-mobile-src="{{ $mobileThumb.RelPermalink }}" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .title }}" loading="lazy" decoding="async">
           </a>
         {{ end }}
         <figcaption class="print-caption">
