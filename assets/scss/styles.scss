@@ -540,3 +540,18 @@ a.footnote-ref {
 .room-ready .print.text-only.frame-statement { width: 3000px; grid-template-columns: 3000px; }
 .frame-statement .print-writing { text-align: center; }
 .frame-statement .print-note { font: 50px/1.05 "Times New Roman", Times, serif; color: #111; }
+
+// Mobile visitors look from the centre and travel between rooms with a tap.
+.room-navigation { display: none; }
+.room-ready.room-touch .room-navigation:not([hidden]) {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  position: fixed; z-index: 6; left: 12px; right: 12px;
+  bottom: calc(64px + env(safe-area-inset-bottom));
+}
+.room-navigation button {
+  min-height: 48px; padding: 10px 14px; border: 1px solid #ccc;
+  background: #fffffff2; color: #222; font: 16px "Times New Roman", Times, serif;
+  touch-action: manipulation;
+}
+.room-navigation button:disabled { color: #888; }
+.room-touch .room-view-hint { max-width: 45%; }

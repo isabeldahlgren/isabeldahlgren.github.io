@@ -6,8 +6,13 @@
   const architecture = document.querySelector('.room-architecture');
   const keys = new Set();
   const touchQuery = matchMedia('(pointer: coarse)');
-  let touchMode = touchQuery.matches;
+  const touchPreview = new URLSearchParams(location.search).get('preview') === 'mobile';
+  let touchMode = touchPreview || touchQuery.matches;
   const controls = document.querySelector('.room-controls');
+  const roomNavigation = document.querySelector('.room-navigation');
+  const roomButtons = [...roomNavigation.querySelectorAll('[data-room-step]')];
+  let journey = null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hint = document.querySelector('.room-view-hint');
   const camera = { x: 0, z: 200, yaw: 0, pitch: 0 };
   let perspective = 900, previous = 0, selectedSeries = 0;
@@ -35,7 +40,7 @@
     world.append(section);
     section.querySelectorAll('.print-open, .work-read').forEach(link => {
       link.addEventListener('focus', () => {
-        if (!link.matches(':focus-visible')) return;
+        if (touchMode || !link.matches(':focus-visible')) return;
         setActiveRoom(i);
         const room = rooms[i];
         const print = link.closest('.print');
@@ -139,6 +144,45 @@
   function setActiveRoom(i) {
     selectedSeries = i;
     ({ halfWidth, backZ } = rooms[i]);
+    updateRoomNavigation();
+  }
+  function updateRoomNavigation() {
+    roomButtons.forEach(button => {
+      const target = selectedSeries + Number(button.dataset.roomStep);
+      button.hidden = target < 0 || target >= rooms.length;
+      button.textContent = button.hidden ? '' : `go to ${roomName(target + 1)}`;
+      button.disabled = !!journey;
+    });
+  }
+  function goToRoom(direction) {
+    const target = selectedSeries + direction;
+    if (!touchMode || journey || inViewer() || target < 0 || target >= rooms.length) return;
+    gesture = null;
+    keys.clear();
+    if (reducedMotion.matches) { select(target); return; }
+    const yaw = direction > 0 ? 0 : Math.PI;
+    const turn = Math.atan2(Math.sin(yaw - camera.yaw), Math.cos(yaw - camera.yaw));
+    journey = { target, elapsed: 0, fromZ: camera.z, toZ: (rooms[target].backZ + rooms[target].rearZ) / 2,
+      fromYaw: camera.yaw, toYaw: camera.yaw + turn, fromPitch: camera.pitch };
+    updateRoomNavigation();
+  }
+  roomButtons.forEach(button => button.addEventListener('click', () => goToRoom(Number(button.dataset.roomStep))));
+  function advanceJourney(dt) {
+    journey.elapsed += dt;
+    const turn = Math.min(1, journey.elapsed / 1.2);
+    const easedTurn = turn * turn * (3 - 2 * turn);
+    camera.yaw = journey.fromYaw + (journey.toYaw - journey.fromYaw) * easedTurn;
+    camera.pitch = journey.fromPitch * (1 - easedTurn);
+    const walk = Math.max(0, Math.min(1, (journey.elapsed - 1.2) / 3));
+    const easedWalk = walk * walk * (3 - 2 * walk);
+    camera.x = 0;
+    camera.z = journey.fromZ + (journey.toZ - journey.fromZ) * easedWalk;
+    if (walk === 1) {
+      const target = journey.target;
+      journey = null;
+      setActiveRoom(target);
+    }
+    render();
   }
   function select(i) { setActiveRoom(i); reset(); }
   function render() {
@@ -165,16 +209,18 @@
   document.addEventListener('visibilitychange', () => keys.clear());
   function updateTouchMode() {
     document.body.classList.toggle('room-touch', touchMode);
-    controls.hidden = false;
-    hint.textContent = touchMode ? 'swipe to look · hold W to walk through doorways' : 'click a work to view';
+    controls.hidden = touchMode;
+    roomNavigation.hidden = !touchMode;
+    updateRoomNavigation();
+    hint.textContent = touchMode ? 'swipe to look' : 'click a work to view';
   }
   touchQuery.addEventListener('change', event => {
-    touchMode = event.matches; gesture = null; keys.clear();
+    touchMode = touchPreview || event.matches; gesture = null; journey = null; keys.clear();
     updateTouchMode(); reset(); resize();
   });
   let gesture = null, suppressClickUntil = 0;
   viewport.addEventListener('pointerdown', event => {
-    if (inViewer() || gesture || !event.isPrimary || !['touch', 'pen'].includes(event.pointerType)) return;
+    if (journey || inViewer() || gesture || !event.isPrimary || (!['touch', 'pen'].includes(event.pointerType) && !(touchPreview && event.pointerType === 'mouse'))) return;
     // A finger still selects touch mode when a tablet has a trackpad attached.
     if (!touchMode) { touchMode = true; updateTouchMode(); reset(); resize(); }
     gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false };
@@ -205,7 +251,7 @@
     if (event.target === viewport) finishGesture(event);
   });
   viewport.addEventListener('click', event => {
-    if (event.detail !== 0 && performance.now() < suppressClickUntil) {
+    if (journey || (event.detail !== 0 && performance.now() < suppressClickUntil)) {
       event.preventDefault(); event.stopImmediatePropagation();
     }
   }, true);
@@ -217,7 +263,7 @@
     button.addEventListener('click', event => { if (event.detail === 0) { keys.add(button.dataset.move); step(.12); keys.delete(button.dataset.move); render(); } });
   });
   function step(dt) {
-    if (inViewer()) { keys.clear(); return; }
+    if (touchMode || inViewer()) { keys.clear(); return; }
     const has = (...values) => values.some(value => keys.has(value)) ? 1 : 0;
     camera.yaw += (has('arrowright') - has('arrowleft')) * dt * 1.2;
     camera.pitch = Math.max(-1.15, Math.min(1.15, camera.pitch + (has('arrowup') - has('arrowdown')) * dt * 1.2));
@@ -270,7 +316,8 @@
   } catch (_) {}
   function tick(time) {
     const dt = Math.min((time - previous) / 1000, .04); previous = time;
-    if (keys.size) { step(dt); render(); }
+    if (journey && !document.hidden) advanceJourney(dt);
+    else if (keys.size) { step(dt); render(); }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
