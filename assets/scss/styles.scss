@@ -558,3 +558,5 @@ a.footnote-ref {
 
 // Hidden room surfaces must not retain composited layers on mobile.
 .room-surface[hidden] { display: none; }
+
+.room-transition { position: fixed; inset: 0; z-index: 3; background: white; opacity: 0; pointer-events: none; }

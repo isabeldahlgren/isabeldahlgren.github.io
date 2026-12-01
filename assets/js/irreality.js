@@ -12,6 +12,7 @@
   const roomNavigation = document.querySelector('.room-navigation');
   const roomButtons = [...roomNavigation.querySelectorAll('[data-room-step]')];
   let journey = null;
+  const transitionCover = document.querySelector('.room-transition');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hint = document.querySelector('.room-view-hint');
   const camera = { x: 0, z: 200, yaw: 0, pitch: 0 };
@@ -152,9 +153,10 @@
     updateVisibleRooms();
   }
   function updateVisibleRooms() {
+    const visibleRoom = journey?.unloaded ? -1 : selectedSeries;
     // Release the outgoing room before mounting the destination, in either direction.
     sections.forEach((section, index) => {
-      if (!touchMode || index === selectedSeries) return;
+      if (!touchMode || index === visibleRoom) return;
       section.hidden = true;
       roomSurfaces[index].forEach(surface => { surface.hidden = true; });
       section.querySelectorAll('img').forEach(image => {
@@ -163,7 +165,7 @@
       });
     });
     sections.forEach((section, index) => {
-      if (touchMode && index !== selectedSeries) return;
+      if (touchMode && index !== visibleRoom) return;
       section.hidden = false;
       roomSurfaces[index].forEach(surface => { surface.hidden = false; });
       section.querySelectorAll('img').forEach(image => {
@@ -189,7 +191,7 @@
     if (reducedMotion.matches) { select(target); return; }
     const yaw = direction > 0 ? 0 : Math.PI;
     const turn = Math.atan2(Math.sin(yaw - camera.yaw), Math.cos(yaw - camera.yaw));
-    journey = { target, elapsed: 0, fromZ: camera.z, toZ: (rooms[target].backZ + rooms[target].rearZ) / 2,
+    journey = { target, direction, elapsed: 0, fromZ: camera.z, toZ: (rooms[target].backZ + rooms[target].rearZ) / 2,
       fromYaw: camera.yaw, toYaw: camera.yaw + turn, fromPitch: camera.pitch };
     updateRoomNavigation();
     updateVisibleRooms();
@@ -202,12 +204,25 @@
     camera.yaw = journey.fromYaw + (journey.toYaw - journey.fromYaw) * easedTurn;
     camera.pitch = journey.fromPitch * (1 - easedTurn);
     const walk = Math.max(0, Math.min(1, (journey.elapsed - 1.2) / 3));
-    const easedWalk = walk * walk * (3 - 2 * walk);
+    // Keep the camera safely away from wall planes. Fade through a brief
+    // unloaded interval instead of moving through enormous near-camera layers.
     camera.x = 0;
-    camera.z = journey.fromZ + (journey.toZ - journey.fromZ) * easedWalk;
-    // Both room centres are equally far from the shared doorway.
-    // Never render both rooms together: that can exhaust iPhone graphics memory.
-    if (walk >= .5 && selectedSeries !== journey.target) setActiveRoom(journey.target);
+    if (walk < .45) {
+      camera.z = journey.fromZ - journey.direction * 180 * (walk / .45);
+      transitionCover.style.opacity = String(Math.min(1, walk / .4));
+    } else if (walk < .55) {
+      transitionCover.style.opacity = '1';
+      if (!journey.unloaded) { journey.unloaded = true; updateVisibleRooms(); }
+    } else {
+      if (selectedSeries !== journey.target) {
+        journey.unloaded = false;
+        camera.z = journey.toZ + journey.direction * 180;
+        setActiveRoom(journey.target);
+      }
+      const arrival = (walk - .55) / .45;
+      camera.z = journey.toZ + journey.direction * 180 * (1 - arrival);
+      transitionCover.style.opacity = String(1 - arrival);
+    }
     if (walk === 1) {
       const target = journey.target;
       journey = null;
@@ -248,6 +263,7 @@
   }
   touchQuery.addEventListener('change', event => {
     touchMode = touchPreview || event.matches; gesture = null; journey = null; keys.clear();
+    transitionCover.style.opacity = '0';
     updateTouchMode(); reset(); resize();
   });
   let gesture = null, suppressClickUntil = 0;
