@@ -71,15 +71,18 @@
     if (event.type === 'keydown' && (event.metaKey || event.ctrlKey || event.altKey)) return;
     if (context?.state !== 'running') start();
   }
-  document.addEventListener('pointerdown', unlock);
-  document.addEventListener('keydown', unlock);
+  // Capture the release even when gallery gestures suppress the later click.
+  for (const event of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
+    document.addEventListener(event, unlock, { capture: true, passive: true });
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) context?.suspend().catch(() => {});
-    else start();
+    else if (context) start();
   });
   window.addEventListener('pagehide', () => { clearInterval(timer); context?.suspend().catch(() => {}); });
   window.addEventListener('pageshow', event => {
     if (event.persisted && context) { timer = setInterval(schedule, 500); start(); }
   });
-  start();
+  // On phones, create the audio graph inside the first user gesture.
+  if (!document.body.classList.contains('room-touch')) start();
 })();
