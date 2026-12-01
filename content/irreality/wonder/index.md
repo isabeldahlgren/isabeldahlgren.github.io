@@ -3,7 +3,7 @@ title: Four
 weight: 4
 prints:
   - title: Four
-    text: But this won't lead to shortness of breath.
+    text: My accomplice!
     wall: front
     frame: statement
 ---
