@@ -2,11 +2,14 @@
 title: 'About'
 ---
 
-<img src="/files/isabel.JPG" alt="me" width="100">
+<div class="about-images">
+  <img src="/files/isabel.JPG" alt="me" width="100" height="100">
+  <img src="/files/about-colour.png" alt="skin" width="100" height="100">
+</div>
 
-Hello, I'm Isabel, a first-year PhD student in mathematics at KTH. My interests lie within algebraic geometry $\cap$ neural network theory.
+Hi, I'm Isabel. I like tinkering and thinking.
 
-- School: published at ICLR and NeurIPS ([adversarial robustness against fine-tuning](https://openreview.net/pdf?id=FmpZXkYY8I) and [multi-agent AI systems](https://arxiv.org/abs/2602.12316)), researched automated theorem proving, and just put out [this paper](https://arxiv.org/abs/2610.33738v1)
-- Outside of school: [reviewing books](https://kultmagasin.se/av/isabel-dahlgren) and remembering [Diderot](https://projectdiderot.com)
+- School: [four months of maths PhD](https://arxiv.org/abs/2610.33738) before dropping out this November, published at [ICLR](https://openreview.net/pdf?id=FmpZXkYY8I) and [NeurIPS](https://arxiv.org/abs/2602.12316), researched human-oriented automated theorem proving.
+- Outside of school: [reviewing books](https://kultmagasin.se/av/isabel-dahlgren), remembering [Diderot](https://projectdiderot.com).
 
-If you have thoughts on the content here, this is [to you](https://www-ccs.cs.umass.edu/cris/texts/to-you.html). You can either email [isabel.dahlgren@gmail.com](mailto:isabel.dahlgren@gmail.com) or [leave an anonymous message](https://www.admonymous.co/isabel-dahlgren). Feedback is always much welcome.
+This is [to you](https://www-ccs.cs.umass.edu/cris/texts/to-you.html). You can either email [isabel.dahlgren@gmail.com](mailto:isabel.dahlgren@gmail.com) or [leave an anonymous message](https://www.admonymous.co/isabel-dahlgren). Feedback is always much welcome.

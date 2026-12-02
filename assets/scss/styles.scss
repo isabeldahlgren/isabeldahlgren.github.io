@@ -67,6 +67,19 @@ p {
 	margin: 1em 0;
 }
 
+.about-images {
+	display: flex;
+	gap: 12px;
+}
+
+.about-images img {
+	display: block;
+	width: 100px;
+	height: 100px;
+	object-fit: cover;
+	flex: none;
+}
+
 // ---------------------------------------------------------------------------
 // Navigation: one bracketed line, serif, like a plain text document.
 
