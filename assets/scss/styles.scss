@@ -183,6 +183,24 @@ section > h2[itemprop] {
 	}
 }
 
+// Post titles flow together as a single paragraph.
+.post-index > h1 {
+	margin: 0 0 1em;
+	font: inherit;
+}
+
+.post-paragraph {
+	margin: 0;
+	overflow-wrap: break-word;
+	text-align: justify;
+	text-align-last: justify;
+}
+
+.post-paragraph a:focus-visible {
+	outline: 1px solid var(--link);
+	outline-offset: 3px;
+}
+
 // ---------------------------------------------------------------------------
 // Footer
 

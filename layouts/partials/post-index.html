@@ -1,0 +1,10 @@
+<section class="post-index" aria-labelledby="notes-title">
+  <h1 id="notes-title">notes:</h1>
+  <p class="post-paragraph">
+    {{- $posts := where (where .Site.RegularPages "Section" "posts") "Title" "ne" "" -}}
+    {{- range $index, $post := $posts.ByDate.Reverse -}}
+      {{- if $index }} / {{ end -}}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    {{- end -}}
+  </p>
+</section>

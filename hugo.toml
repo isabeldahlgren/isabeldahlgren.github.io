@@ -30,12 +30,6 @@ pygmentsUseClasses = true
     weight = 10
 
   [[menu.main]]
-    identifier = "Links"
-    name = "Links"
-    url = "/links/"
-    weight = 15
-
-  [[menu.main]]
     identifier = "reality"
     name = "reality"
     url = "/reality/"
