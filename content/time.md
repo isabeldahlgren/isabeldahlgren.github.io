@@ -1,4 +1,0 @@
----
-title: 'time'
-layout: 'time'
----

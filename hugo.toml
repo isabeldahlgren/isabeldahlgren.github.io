@@ -36,13 +36,6 @@ pygmentsUseClasses = true
     weight = 20
 
   [[menu.main]]
-    identifier = "time"
-    name = "time"
-    url = "/time/"
-    weight = 24
-
-
-  [[menu.main]]
     identifier = "irreality"
     name = "irreality"
     url = "/irreality/"
