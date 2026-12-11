@@ -548,11 +548,11 @@ a.footnote-ref {
 .print-medium { display: block; margin-top: .35rem; font-size: 14px; color: #555; font-style: normal; }
 .viewer-medium, #artwork-medium { font-size: .875rem; color: #666; margin: .4rem 0 0; }
 
-// A single sentence centred on the final room's far wall.
+// Spread the final passage across the existing far wall.
 .frame-statement .print-caption { display: none; }
-.room-ready .print.text-only.frame-statement { width: 3000px; grid-template-columns: 3000px; }
-.frame-statement .print-writing { text-align: center; }
-.frame-statement .print-note { font: 50px/1.05 "Times New Roman", Times, serif; color: #111; }
+.room-ready .print.text-only.frame-statement { width: 3500px; grid-template-columns: 3500px; }
+.frame-statement .print-writing { text-align: left; }
+.frame-statement .print-note { font: 56px/1.35 "Times New Roman", Times, serif; color: #111; }
 
 // Mobile visitors look from the centre and travel between rooms with a tap.
 .room-navigation { display: none; }
