@@ -31,14 +31,14 @@ pygmentsUseClasses = true
 
   [[menu.main]]
     identifier = "reality"
-    name = "reality"
+    name = "pictures"
     url = "/reality/"
     weight = 20
 
   [[menu.main]]
-    identifier = "irreality"
-    name = "irreality"
-    url = "/irreality/"
+    identifier = "aaaaa"
+    name = "aaaaa"
+    url = "/aaaaa/"
     weight = 22
 
 [permalinks]

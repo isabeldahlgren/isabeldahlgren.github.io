@@ -1,0 +1,6 @@
+h1 { margin-bottom: 3em; }
+.poem {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  line-height: 1.65;
+}

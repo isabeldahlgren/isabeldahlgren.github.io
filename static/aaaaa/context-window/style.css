@@ -1,0 +1,12 @@
+main { max-width: 1120px; }
+header { max-width: 544px; margin-bottom: 3em; }
+nav { color: #000; }
+#window { position: relative; }
+#portrait { font-size: 19px; line-height: 1.65; }
+#portrait p { margin: 0 0 1.4em; }
+#window.is-active #portrait { clip-path: inset(var(--top) var(--right) var(--bottom) var(--left)); }
+#window.is-hidden #portrait { clip-path: inset(50%); }
+#window:focus-visible { outline: 1px dotted #2a5db0; outline-offset: 8px; }
+@media print {
+  #window #portrait { clip-path: none; }
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  {{ partial "head.html" . }}
+<body>
+  <main>
+    {{ partial "header.html" . }}
+    <style>
+      .selection { counter-reset: section; }
+      .selection p { counter-increment: section; margin: 0; overflow-wrap: break-word; text-align: justify; }
+      .selection p::before { content: counter(section, upper-roman) ".\00a0"; color: #000; }
+      .selection p + p { margin-top: 1em; }
+    </style>
+    <div class="selection">{{ .Content }}</div>
+  </main>
+</body>
+</html>

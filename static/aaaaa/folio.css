@@ -1,0 +1,23 @@
+.poem { white-space: pre-line; line-height: 1.8; margin: 2em 0; }
+.note, .label { font-size: 14px; color: #777; }
+.note { white-space: pre-line; }
+.actions { display: flex; flex-wrap: wrap; gap: .7em 1.4em; margin: 1.8em 0; }
+.sheet { border-top: 1px solid #222; border-bottom: 1px solid #aaa; padding: 1.4em 0; margin: 2.5em 0; }
+.meta { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; font-size: 14px; color: #777; margin-bottom: 1.7em; }
+.rule { border: 0; border-top: 1px solid #bbb; margin: 2em 0; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; }
+.ascii, code, .code { font: 14px/1.5 "Courier New", monospace; }
+.ascii { white-space: pre; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+th { font-weight: normal; text-align: left; color: #777; font-size: 14px; }
+th, td { padding: .8em .5em .8em 0; vertical-align: top; border-bottom: 1px solid #ddd; }
+select, textarea, input[type=text], input[type=password], input[type=number] { font: inherit; color: #222; background: #fff; border: 1px solid #aaa; border-radius: 0; padding: .4em; max-width: 100%; }
+textarea { width: 100%; line-height: 1.6; resize: vertical; }
+select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 1px solid #2a5db0; outline-offset: 3px; }
+input[type=checkbox], input[type=radio] { accent-color: #222; }
+label { cursor: pointer; }
+button[aria-pressed=true] { color: #222; text-decoration: underline; }
+.result { white-space: pre-line; line-height: 1.8; min-height: 4em; margin: 2em 0; }
+summary { color: #2a5db0; cursor: pointer; }
+details { margin: 1em 0; }
+@media (max-width: 500px) { .columns { grid-template-columns: 1fr; gap: 1em; } }
