@@ -30,9 +30,9 @@ pygmentsUseClasses = true
     weight = 10
 
   [[menu.main]]
-    identifier = "reality"
+    identifier = "look"
     name = "look"
-    url = "/reality/"
+    url = "/look/"
     weight = 20
 
   [[menu.main]]
