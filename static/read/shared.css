@@ -9,8 +9,8 @@ button:hover { text-decoration: underline; }
 button:disabled { color: #888; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid #2a5db0; outline-offset: 4px; }
 ::selection { background: #fff3b4; }
-main { max-width: 644px; margin: auto; padding: 48px 50px 64px; }
-nav { margin-bottom: 2.5em; color: #000; }
+main { max-width: 900px; margin: auto; padding: 48px 50px 64px; }
+nav { margin-bottom: 2.5em; }
 h1, h2 { font-size: 1em; font-weight: normal; }
 small, .small { font-size: 14px; }
 .muted { color: #888; }
@@ -51,11 +51,26 @@ input[type="range"]::-moz-range-progress { height: 1px; background: #999; }
 input[type="range"]::-moz-range-thumb { width: 1px; height: 16px; border: 0; border-radius: 0; background: #222; box-shadow: none; }
 input[type="range"]:focus-visible { outline: 1px dotted #777; outline-offset: 3px; }
 
-.collection-nav { max-width: 644px; margin: 3em auto 0; padding: 24px 50px 48px; font: 14px/1.5 "Times New Roman", Times, serif; text-align: left; }
-.collection-nav p { margin: 0 0 1em; }
-.collection-neighbours { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
-.collection-neighbours > :last-child { text-align: right; }
-@media (max-width: 600px) { .collection-nav { padding: 20px 18px 32px; } }
+@media screen {
+  body.anthology { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  .anthology main { width: 100%; margin: 0 auto; padding-bottom: 0; }
+}
+.collection-nav {
+  width: 100%;
+  max-width: 900px;
+  margin: auto auto 0;
+  padding: 32px 50px;
+  font: inherit;
+  color: #000;
+}
+.collection-neighbours {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: start;
+  align-items: baseline;
+}
+.collection-neighbours > :last-child { justify-self: end; }
+@media (max-width: 600px) {
+  .collection-nav { padding: 24px 18px; }
+}
 @media print { .collection-nav { display: none; } }
-
-@media print { .anthology main > nav, .collection-nav { display: none !important; } }

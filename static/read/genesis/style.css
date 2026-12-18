@@ -1,4 +1,4 @@
-main { max-width: 790px; padding-top: 40px; position: relative; }
+main { padding-top: 40px; position: relative; }
 h1 { margin-bottom: 2.4em; }
 #voice { margin: 0 0 3.5em; font-size: clamp(20px, 2.3vw, 24px); line-height: 1.65; color: #222; white-space: pre-wrap; overflow-wrap: break-word; cursor: text; }
 .caret { position: relative; }
