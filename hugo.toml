@@ -31,13 +31,13 @@ pygmentsUseClasses = true
 
   [[menu.main]]
     identifier = "reality"
-    name = "pictures"
+    name = "look"
     url = "/reality/"
     weight = 20
 
   [[menu.main]]
     identifier = "aaaaa"
-    name = "aaaaa"
+    name = "read"
     url = "/aaaaa/"
     weight = 22
 
