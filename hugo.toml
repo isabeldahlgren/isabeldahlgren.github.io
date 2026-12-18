@@ -36,9 +36,9 @@ pygmentsUseClasses = true
     weight = 20
 
   [[menu.main]]
-    identifier = "aaaaa"
+    identifier = "read"
     name = "read"
-    url = "/aaaaa/"
+    url = "/read/"
     weight = 22
 
 [permalinks]
