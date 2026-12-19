@@ -10,10 +10,6 @@ context-window/index.html
 context-window/script.js
 context-window/style.css
 context-window/text.md
-facts/index.html
-facts/script.js
-facts/style.css
-facts/text.md
 folio.css
 froth-flying/index.html
 froth-flying/script.js
@@ -36,9 +32,6 @@ modern-virgin/index.html
 modern-virgin/script.js
 modern-virgin/style.css
 modern-virgin/text.md
-november/index.html
-november/script.js
-november/text.md
 reminders/index.html
 reminders/script.js
 reminders/text.md
@@ -55,6 +48,3 @@ text-source.js
 tomorrow/index.html
 tomorrow/script.js
 tomorrow/text.md
-untitled-2/index.html
-untitled-2/script.js
-untitled-2/text.md
