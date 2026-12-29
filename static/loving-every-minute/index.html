@@ -1,78 +1,8 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loved every minute of it.</title>
-<style>
-/* Same type and colours as isabeldahlgren.github.io: Times, black on white, blue where there is more. */
-:root{--ink:#222;--rule:#ddd;--muted:#767676;--link:#2a5db0}
-*{box-sizing:border-box}
-html{background:#fff;-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:1300px;padding:0 50px 30vh;font:17px/1.45 "Times New Roman",Times,serif;color:var(--ink);text-rendering:optimizeLegibility}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-::selection{background:#fff3b4}
-h1,h2{font:inherit;margin:0}
-h1{font-size:44px;line-height:1.1;letter-spacing:-.01em;margin:0 0 12px -2px}
-.back{float:left;margin:48px 0 0}
-header{padding:48px 0 26vh;width:fit-content;max-width:44rem;margin-left:auto}header p{margin:0;color:var(--muted)}
-h2{margin:0 0 5vh}
-.row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:28px;margin-bottom:var(--after)}
-.row>*{min-width:0}
-.picture{position:relative;grid-row:1;align-self:end}
-.picture>img{display:block;width:100%;height:auto;outline:1px solid var(--rule);outline-offset:-1px}
-.label{margin:0}.label.below{grid-row:2;margin-top:14px;max-width:26em}
-.label.left{text-align:right}.label.right,.label.left{max-width:22em}.label.left{justify-self:end}
-.label.start{align-self:start}.label.center{align-self:center}.label.end{align-self:end}
-.label time{display:block;color:var(--muted)}.label time a{color:inherit}
-/* A detail: underlined in blue on the picture, like a link; its note opens just beneath. */
-.detail{position:absolute;padding:0;margin:0;border:0;border-bottom:2px solid #3f7ae0;background:transparent;cursor:help;transition:background .25s;-webkit-tap-highlight-color:transparent}
-.detail:hover,.detail.open,.detail:focus-visible{background:rgba(255,236,130,.34);outline:0}
-.note{position:absolute;z-index:4;width:max-content;max-width:min(23em,86vw);margin:0;padding:9px 13px 10px;background:#fff;border:1px solid var(--ink);pointer-events:none;opacity:0;transition:opacity .3s;text-wrap:pretty}
-.note.on{opacity:1}
-@media(max-width:760px){body{padding:0 18px 20vh}.back{float:none;margin-top:24px}header{padding-top:28px}h1{font-size:34px}.row{display:block;margin-bottom:max(var(--after),52px)}.label.label{text-align:left;margin:12px 0 40px;max-width:none}.row .label:last-child{margin-bottom:0}}
-@media(prefers-reduced-motion:reduce){.note,.detail{transition:none}}
-</style>
-<p class="back">[ <a href="https://isabeldahlgren.github.io">back</a> ]</p>
-<header>
-<h1>Loved every minute of it.</h1>
-<p>33 pictures from the year mathematics changed.</p>
-</header>
-<main></main>
-<!-- The pictures and all their words are in exhibition.js. To change them, double-click “Choose pictures.command”. -->
-<script src="exhibition.js"></script>
-<script>
-const main=document.querySelector('main');
-const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-// The empty wall below each picture shrinks as the year goes on, from a third of the screen to almost nothing. The last picture hangs alone.
-const FIRST=30,LAST=6,ALONE=34;
-function hang(){
-  main.replaceChildren();let month,section,row;const rows=[];
-  EXHIBITION.forEach((p,i)=>{if(p.hung===false)return;   // taken down, but its words are kept
-    if(p.month!==month){month=p.month;section=make('section');section.id=month.toLowerCase();section.append(make('h2','',month.toLowerCase()+':'));main.append(section);row=null}
-    if(!p.beside||!row){row=make('div','row');section.append(row);rows.push(row)}
-    const pic=make('div','picture'),img=make('img'),end=p.start+p.width;pic.style.gridColumn=p.start+'/'+end;
-    img.src='pictures/'+p.file;img.alt=p.text;if(p.shape)[img.width,img.height]=p.shape;pic.append(img);
-    for(const [box,text] of p.details||[]){const d=make('button','detail');d.type='button';d.setAttribute('aria-label',text);
-      ['left','top','width','height'].forEach((k,n)=>d.style[k]=box[n]+'%');pic.append(d);
-      d.onpointerenter=e=>{if(e.pointerType==='mouse')tell(d,text)};d.onpointerleave=e=>{if(e.pointerType==='mouse')hush()};
-      d.onfocus=()=>tell(d,text);d.onblur=hush;d.onclick=()=>tell(d,text)}
-    const label=make('p','label '+p.label+' '+(p.label==='below'?'':p.at));
-    label.style.gridColumn=p.label==='right'?end+'/13':p.label==='left'?'1/'+p.start:p.start+'/'+Math.max(end,Math.min(13,p.start+5));
-    if(p.date||p.link){const t=make('time');if(p.link){const a=make('a','',p.date||'source');a.href=p.link;t.append(a)}else t.textContent=p.date;label.append(t)}
-    label.append(make('span','',p.text));row.append(pic,label);pic.dataset.i=label.dataset.i=i;
-  });
-  rows.forEach((r,i)=>r.style.setProperty('--after',(i===rows.length-2?ALONE:FIRST*Math.pow(LAST/FIRST,i/(rows.length-1)))+'vh'));
-}
-// The note opens under its detail, or above it when there is no room below, and stays inside the window.
-let note,on;
-function hush(){if(!note)return;const n=note;n.classList.remove('on');on.classList.remove('open');setTimeout(()=>n.remove(),300);note=on=null}
-function tell(d,text){
-  if(on===d)return;hush();on=d;note=make('p','note',text);const pic=d.parentNode;pic.append(note);d.classList.add('open');
-  const a=d.getBoundingClientRect(),b=pic.getBoundingClientRect(),n=note.getBoundingClientRect(),below=a.bottom+n.height+20<innerHeight||a.top<n.height+100;
-  note.style.left=Math.max(12,Math.min(a.left,document.documentElement.clientWidth-n.width-12))-b.left+'px';
-  note.style.top=(below?a.bottom+9:a.top-n.height-9)-b.top+'px';void note.offsetWidth;note.classList.add('on');
-}
-addEventListener('keydown',e=>{if(e.key==='Escape')hush()});
-hang();
-</script>
+<title>Breakneck breakthroughs</title>
+<link rel="canonical" href="https://isabeldahlgren.github.io/mathematics-2026/">
+<meta http-equiv="refresh" content="0; url=/mathematics-2026/">
+<p>This exhibition has moved to <a href="/mathematics-2026/">/mathematics-2026/</a>.</p>
 </html>

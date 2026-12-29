@@ -23,7 +23,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "April",
  "date": "15 April 2026",
- "text": "Jared Duker Lichtman gave four years to a conjecture of Erdős. GPT-5.4 has just solved a related problem, open since the 1960s, in about eighty minutes. The person who typed it in is 23, with no graduate training in mathematics.",
+ "text": "Jared Duker Lichtman gave four years to a conjecture of Erdős. GPT-5.4 dispatches a related problem, open since the 1960s, in about eighty minutes. The person at the keyboard is 23, with no graduate training in mathematics.",
  "link": "https://x.com/jdlichtman/status/2044298382852927894",
  "start": 1,
  "width": 8,
@@ -70,7 +70,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "May",
  "date": "28 May 2026",
- "text": "With GPT-5.5, anyone can now try to improve a theorem; no degree in mathematics needed. Professors regularly get emails from strangers who’ve extended their results.",
+ "text": "No degree? No worries. With GPT-5.5, anyone can try to improve a theorem, and professors regularly hear from strangers who have.",
  "link": "",
  "start": 6,
  "width": 7,
@@ -87,7 +87,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "June",
  "date": "13 June 2026",
- "text": "Anthropic release a new model, Claude Fable 5, on 9 June. Three days later the US government bars all foreign nationals from using it, and Anthropic switch it off for everybody. It’s back on 1 July.",
+ "text": "Claude Fable 5 lasts three days. Anthropic release it on 9 June; then the US government bars all foreign nationals from using it, and Anthropic switch it off for everybody. It’s back on 1 July.",
  "link": "https://i.redd.it/kaeuf4icx27h1.jpeg",
  "start": 7,
  "width": 5,
@@ -151,6 +151,23 @@ const EXHIBITION = [
  "details": []
 },
 {
+ "file": "Screenshot-2026-12-29-at-12.45.05.png",
+ "hung": true,
+ "month": "July",
+ "date": "29 July 2026",
+ "text": "A real exchange between two PhD students, on a Wednesday night.",
+ "link": "",
+ "start": 6,
+ "width": 7,
+ "label": "left",
+ "at": "end",
+ "beside": false,
+ "shape": [1958, 542],
+ "details": [
+  [[9.5, 86.5, 13.3, 7.5], "An AI left to work on its own: it tries something, checks the result, and tries again."]
+ ]
+},
+{
  "file": "Screenshot-2026-12-25-at-12.41.10.png",
  "hung": true,
  "month": "August",
@@ -204,7 +221,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "September",
  "date": "4 September 2026",
- "text": "A London coffee shop posts a photo of one of its regulars, an hour before Anthropic announce the news. It’s Kevin Buzzard, who holds a five-year grant to have the proof of Fermat’s Last Theorem checked by a computer. Claude has done it in eleven days.",
+ "text": "A London coffee shop scoops Anthropic by an hour. The regular in its photo is Kevin Buzzard, who holds a five-year grant to have the proof of Fermat’s Last Theorem checked by a computer. Claude has done it in eleven days.",
  "link": "https://www.instagram.com/p/Dc32GtFtzak/",
  "start": 4,
  "width": 9,
@@ -252,7 +269,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "September",
  "date": "11 September 2026",
- "text": "Three days after the Navier–Stokes announcement, A Severe Misalignment of AI in Mathematics is published. The declaration now bears the names of twenty-eight Fields medallists. Some call it elitist: who chose them to speak for all mathematicians?",
+ "text": "Three days after the Navier–Stokes announcement, A Severe Misalignment of AI in Mathematics is published. Its signatories, now including twenty-eight Fields medallists, speak of the goals of ‘the mathematical community’. Which community is that, and who asked them to represent it?",
  "link": "https://mathandai.org/",
  "start": 6,
  "width": 4,
@@ -269,7 +286,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "October",
  "date": "7 October 2026",
- "text": "OpenAI have released 722 manuscripts in one day. The Association for Human Mathematics reply. The Advisory Group they mention is made up of nine mathematicians, who had advised OpenAI on how to publish such results.",
+ "text": "OpenAI empty their drawers: 722 manuscripts in one day. The Association for Human Mathematics is not grateful. Its members see AI as a threat, and many have sworn it off in their research.",
  "link": "https://www.ahmath.org/statements",
  "start": 3,
  "width": 9,
@@ -277,7 +294,9 @@ const EXHIBITION = [
  "at": "start",
  "beside": false,
  "shape": [1200, 179],
- "details": []
+ "details": [
+  [[56.3, 78, 14.8, 17], "Nine mathematicians, who had advised OpenAI on how to publish such results."]
+ ]
 },
 {
  "file": "061.jpg",
@@ -364,7 +383,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "October",
  "date": "26 October 2026",
- "text": "The company Axiom have had the longest proof in the history of mathematics checked by a computer: 15,000 pages by about a hundred people, translated by AI agents in 24 days.",
+ "text": "Fifteen thousand pages, about a hundred authors, one theorem. The longest proof in the history of mathematics has been checked by a computer, after the company Axiom’s AI agents spent 24 days translating it.",
  "link": "https://axiommath.ai/research/the-enormous-theorem-formalized/",
  "start": 1,
  "width": 9,
@@ -396,7 +415,7 @@ const EXHIBITION = [
  "hung": true,
  "month": "November",
  "date": "20 November 2026",
- "text": "Levent Alpöge announces a proof of the Riemann hypothesis, found with Claude. It’s 17 million lines long.",
+ "text": "Levent Alpöge announces a proof of the Riemann hypothesis, found with Claude. In 2014, aged 22 and fresh out of Harvard, Alpöge told Turkish television: ‘My dream is to solve the Riemann hypothesis.’",
  "link": "https://alpo.ge/remark.pdf",
  "start": 1,
  "width": 9,
@@ -459,23 +478,6 @@ const EXHIBITION = [
  ]
 },
 {
- "file": "cirg-lattice-cryptography.png",
- "hung": true,
- "month": "November",
- "date": "30 November 2026",
- "text": "Claude finds a new attack, still far from practical, on encryption meant to withstand quantum computers. Cryptographers respond by forming the Cryptography Incident Review Group. Eight days after its first statement, Anthropic forbid using Claude for such attacks.",
- "link": "https://cirg.org/statements/1/",
- "start": 6,
- "width": 7,
- "label": "left",
- "at": "end",
- "beside": false,
- "shape": [1222, 566],
- "details": [
-  [[39.4, 74.4, 27.6, 6.4], "Encryption built on grids of points in hundreds of dimensions. To break it, you have to find a grid point very close to a given place."]
- ]
-},
-{
  "file": "integers.png",
  "hung": true,
  "month": "December",
@@ -509,36 +511,40 @@ const EXHIBITION = [
  "details": []
 },
 {
- "file": "130.png",
+ "file": "146.png",
  "hung": true,
  "month": "December",
- "date": "18 December 2026",
- "text": "OpenAI’s October release becomes known as the mathocalypse. A website, the Mathocalypse Tracker, follows the hundred most studied open problems in mathematics, as they stood in January. Solved by December: 41.",
- "link": "https://hn.today/s/mathocalypse-tracker",
+ "date": "19 December 2026",
+ "text": "OpenAI announce a proof of the Birch and Swinnerton-Dyer conjecture, open since the 1960s. AI has now solved three of the seven Millennium Problems, all since September. Humans have solved one.",
+ "link": "",
  "start": 6,
  "width": 7,
  "label": "left",
  "at": "end",
  "beside": false,
- "shape": [1200, 894],
- "details": []
+ "shape": [1200, 851],
+ "details": [
+  [[2, 2.8, 43.3, 4.9], "A benchmark is a test on which AI models are compared. This one counts the Millennium Problems: seven great unsolved problems, chosen in 2000, with a million dollars promised for each."],
+  [[48.9, 31.1, 36.9, 4.3], "Some equations have infinitely many solutions in fractions, others only a few. The conjecture says how to tell which."],
+  [[2, 93.6, 22.3, 4], "Normally the score that people reach on the same test. Here it is one person, Grigori Perelman, who turned down the million-dollar prize and withdrew from mathematics."]
+ ]
 },
 {
- "file": "147.png",
+ "file": "Screenshot-2026-12-29-at-07.50.57.png",
  "hung": true,
  "month": "December",
- "date": "19 December 2026",
- "text": "The Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Problems, had been open since the 1960s. OpenAI list its proof in a change log, under ‘New Results Added’. It draws on arithmetic tensor geometry, a theory that OpenAI’s AI had published eight days earlier.",
- "link": "https://github.com/openai/math/blob/main/history.md#december-19-2026",
+ "date": "25 December 2026",
+ "text": "OpenAI’s change log does not take Christmas off. Six days after the Millennium Problem comes the exact formula that Birch and Swinnerton-Dyer predicted, in every dimension.",
+ "link": "https://github.com/openai/math/blob/main/history.md#december-25-2026",
  "start": 2,
  "width": 10,
  "label": "below",
  "at": "start",
  "beside": false,
- "shape": [1200, 241],
+ "shape": [1984, 352],
  "details": [
-  [[6.3, 79.8, 29.4, 14], "Some equations have infinitely many solutions in fractions, others only a few. The conjecture, from the 1960s, says how to tell which."],
-  [[58.3, 79.8, 26.9, 14], "They measure how far an equation can pass every test for having a solution, and still not have one."]
+  [[35.1, 58.5, 12, 11.5], "The relatives, in higher dimensions, of the elliptic curves that the Millennium Problem is about."],
+  [[25.8, 86, 13.1, 10], "A measure of how many solutions in fractions there are. If it is zero, there are only finitely many."]
  ]
 }
 ];
