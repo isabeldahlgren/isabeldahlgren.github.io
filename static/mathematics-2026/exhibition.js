@@ -531,7 +531,7 @@ const EXHIBITION = [
 },
 {
  "file": "Screenshot-2026-12-29-at-07.50.57.png",
- "hung": true,
+ "hung": false,
  "month": "December",
  "date": "25 December 2026",
  "text": "OpenAI’s change log does not take Christmas off. Six days after the Millennium Problem comes the exact formula that Birch and Swinnerton-Dyer predicted, in every dimension.",
@@ -545,6 +545,24 @@ const EXHIBITION = [
  "details": [
   [[35.1, 58.5, 12, 11.5], "The relatives, in higher dimensions, of the elliptic curves that the Millennium Problem is about."],
   [[25.8, 86, 13.1, 10], "A measure of how many solutions in fractions there are. If it is zero, there are only finitely many."]
+ ]
+},
+{
+ "file": "since-riemann.jpg",
+ "hung": true,
+ "month": "December",
+ "date": "29 December 2026",
+ "text": "At Christmas 1966, Robert Langlands glimpsed a hidden bridge between number theory and analysis. Sixty years later, a proof turns up as a GitHub repository. Its readme is a short list of results, headed: ‘12/25/66–12/25/26, anonymous’.",
+ "link": "https://math.mit.edu/~drew/gln/",
+ "start": 1,
+ "width": 5,
+ "label": "right",
+ "at": "end",
+ "beside": false,
+ "shape": [1636, 2048],
+ "details": [
+  [[54.2, 63, 12.8, 3], "The year Bernhard Riemann stated his hypothesis about the prime numbers."],
+  [[45.8, 96.5, 23, 3], "On 20 November, Levent Alpöge announced a proof of the Riemann hypothesis, found with Claude."]
  ]
 }
 ];
